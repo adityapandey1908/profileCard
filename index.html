@@ -3,284 +3,589 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditya | Profile Card</title>
+    <title>Aditya Pandey | Profile</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background:
-                radial-gradient(circle at top, #07152d 0%, #020713 35%, #000 70%);
             display: flex;
             justify-content: center;
             align-items: center;
-            color: white;
+            padding: 20px;
             overflow: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: white;
+            background: #020204;
         }
 
-        /* Neon background glow */
+        /* =========================
+           BACKGROUND
+        ========================= */
 
-        body::before {
-            content: "";
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 20%,
+                rgba(0, 119, 255, 0.10),
+                transparent 35%),
+
+                radial-gradient(circle at 80% 80%,
+                rgba(111, 0, 255, 0.10),
+                transparent 35%),
+
+                #020204;
+        }
+
+        .glow {
             position: absolute;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.45;
+        }
+
+        .glow-one {
             width: 350px;
             height: 350px;
-            background: #0066ff;
-            border-radius: 50%;
-            filter: blur(180px);
-            opacity: 0.25;
-            top: -100px;
+            background: #006eff;
+            top: -140px;
             left: -100px;
+            animation: glowMoveOne 9s infinite alternate ease-in-out;
         }
 
-        body::after {
-            content: "";
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: #00aaff;
-            border-radius: 50%;
-            filter: blur(180px);
-            opacity: 0.18;
-            bottom: -100px;
-            right: -100px;
+        .glow-two {
+            width: 350px;
+            height: 350px;
+            background: #6600ff;
+            right: -130px;
+            bottom: -150px;
+            animation: glowMoveTwo 11s infinite alternate ease-in-out;
         }
+
+        @keyframes glowMoveOne {
+            to {
+                transform: translate(100px, 80px);
+            }
+        }
+
+        @keyframes glowMoveTwo {
+            to {
+                transform: translate(-100px, -70px);
+            }
+        }
+
+        /* =========================
+           PROFILE CARD
+        ========================= */
 
         .profile-card {
+            width: 390px;
             position: relative;
-            z-index: 1;
-            width: 370px;
-            padding: 38px 28px;
+            padding: 40px 32px 32px;
             text-align: center;
 
-            background: rgba(8, 12, 20, 0.9);
-            border: 1px solid rgba(0, 136, 255, 0.35);
-            border-radius: 22px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(20, 22, 30, 0.88),
+                    rgba(7, 8, 13, 0.92)
+                );
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 28px;
+
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
 
             box-shadow:
-                0 0 20px rgba(0, 119, 255, 0.15),
-                0 0 50px rgba(0, 119, 255, 0.08);
+                0 30px 80px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(0, 102, 255, 0.08);
 
-            backdrop-filter: blur(15px);
+            transition: 0.4s ease;
         }
 
-        .profile-img {
-            width: 135px;
-            height: 135px;
-            object-fit: cover;
+        .profile-card:hover {
+            transform: translateY(-6px);
+
+            border-color: rgba(0, 140, 255, 0.25);
+
+            box-shadow:
+                0 35px 90px rgba(0, 0, 0, 0.8),
+                0 0 50px rgba(0, 102, 255, 0.13);
+        }
+
+        /* Top small status */
+
+        .status {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: #8f99a8;
+            font-size: 11px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #28e98c;
+
+            box-shadow:
+                0 0 10px rgba(40, 233, 140, 0.8);
+        }
+
+        /* =========================
+           PROFILE IMAGE
+        ========================= */
+
+        .profile-image-wrapper {
+            width: 145px;
+            height: 145px;
+
+            margin: 10px auto 22px;
+
+            position: relative;
+            padding: 3px;
+
             border-radius: 50%;
 
-            border: 3px solid #0088ff;
+            background:
+                linear-gradient(
+                    135deg,
+                    #008cff,
+                    #5b4bff,
+                    #a855f7,
+                    #008cff
+                );
+
+            background-size: 300% 300%;
+
+            animation: gradientRotate 5s ease infinite;
 
             box-shadow:
-                0 0 10px #0088ff,
-                0 0 25px rgba(0, 136, 255, 0.6);
-
-            margin-bottom: 20px;
+                0 0 25px rgba(0, 132, 255, 0.35),
+                0 0 55px rgba(100, 50, 255, 0.15);
         }
 
-        .profile-card h1 {
-            font-size: 28px;
-            margin-bottom: 7px;
+        @keyframes gradientRotate {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 5px solid #090a0f;
+        }
+
+        /* =========================
+           PROFILE DETAILS
+        ========================= */
+
+        .name {
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
         }
 
         .username {
-            color: #0088ff;
-            font-size: 15px;
-            margin-bottom: 18px;
+            color: #788394;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .role {
+            display: inline-block;
+
+            padding: 7px 14px;
+            margin-bottom: 20px;
+
+            color: #82c8ff;
+            font-size: 12px;
+            font-weight: 600;
+
+            background: rgba(0, 132, 255, 0.08);
+
+            border: 1px solid rgba(0, 132, 255, 0.18);
+            border-radius: 50px;
         }
 
         .about {
-            color: #a8b2c1;
+            max-width: 310px;
+            margin: 0 auto 25px;
+
+            color: #939ba8;
+
             font-size: 14px;
             line-height: 1.7;
+        }
+
+        /* =========================
+           SOCIAL LINKS
+        ========================= */
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+
             margin-bottom: 28px;
         }
 
+        .social-link {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #a7afba;
+
+            font-size: 18px;
+            text-decoration: none;
+
+            background: rgba(255, 255, 255, 0.035);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 13px;
+
+            transition: 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: white;
+
+            transform: translateY(-5px);
+
+            background: rgba(0, 132, 255, 0.12);
+
+            border-color: rgba(0, 140, 255, 0.45);
+
+            box-shadow:
+                0 10px 25px rgba(0, 119, 255, 0.18);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
         .buttons {
             display: flex;
-            gap: 14px;
+            gap: 12px;
         }
 
         button {
             flex: 1;
+
             padding: 13px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
+
+            border-radius: 12px;
+
+            font-size: 14px;
+            font-weight: 600;
+
             cursor: pointer;
-            transition: all 0.3s ease;
+
+            transition: 0.3s ease;
         }
 
-        /* Share Button */
+        .share-button {
+            color: #d6d9df;
 
-        .share-btn {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.04);
+
+            border: 1px solid rgba(255, 255, 255, 0.11);
+        }
+
+        .share-button:hover {
             color: white;
-            border: 1px solid #3b4655;
-        }
 
-        .share-btn:hover {
-            border-color: #0088ff;
-            color: #0088ff;
-            box-shadow: 0 0 12px rgba(0, 136, 255, 0.4);
-        }
+            background: rgba(255, 255, 255, 0.08);
 
-        /* Blue Follow Button */
-
-        .follow-btn {
-            background: #0077ff;
-            color: white;
-            border: 1px solid #0088ff;
-
-            box-shadow:
-                0 0 10px rgba(0, 119, 255, 0.8),
-                0 0 25px rgba(0, 119, 255, 0.5);
-        }
-
-        .follow-btn:hover {
-            background: #008cff;
-
-            box-shadow:
-                0 0 15px #0088ff,
-                0 0 35px rgba(0, 136, 255, 0.8);
+            border-color: rgba(255, 255, 255, 0.2);
 
             transform: translateY(-2px);
         }
 
-        /* Share Popup */
+        .follow-button {
+            position: relative;
+            overflow: hidden;
+
+            color: white;
+
+            border: 1px solid rgba(0, 157, 255, 0.8);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #006eff,
+                    #009dff
+                );
+
+            box-shadow:
+                0 8px 25px rgba(0, 119, 255, 0.35);
+        }
+
+        .follow-button::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 70%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.25),
+                    transparent
+                );
+
+            transform: skewX(-20deg);
+
+            transition: 0.6s;
+        }
+
+        .follow-button:hover::before {
+            left: 140%;
+        }
+
+        .follow-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 30px rgba(0, 132, 255, 0.55),
+                0 0 25px rgba(0, 132, 255, 0.25);
+        }
+
+        /* =========================
+           SHARE POPUP
+        ========================= */
 
         .overlay {
             position: fixed;
             inset: 0;
 
-            background: rgba(0, 0, 0, 0.85);
-
             display: none;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
 
-            z-index: 10;
+            padding: 20px;
 
-            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.75);
+
+            backdrop-filter: blur(12px);
+
+            z-index: 100;
         }
 
         .overlay.active {
             display: flex;
         }
 
-        .share-box {
-            width: 350px;
-
-            background: #080d16;
-
-            border: 1px solid #0077ff;
-            border-radius: 20px;
+        .share-modal {
+            width: 360px;
 
             padding: 25px;
 
-            box-shadow:
-                0 0 20px rgba(0, 119, 255, 0.4),
-                0 0 50px rgba(0, 119, 255, 0.15);
+            background:
+                linear-gradient(
+                    145deg,
+                    #11131a,
+                    #08090e
+                );
 
-            animation: popup 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(0, 119, 255, 0.12);
+
+            animation: openModal 0.3s ease;
         }
 
-        @keyframes popup {
+        @keyframes openModal {
             from {
-                transform: scale(0.8);
                 opacity: 0;
+                transform: translateY(20px) scale(0.95);
             }
 
             to {
-                transform: scale(1);
                 opacity: 1;
+                transform: translateY(0) scale(1);
             }
         }
 
-        .share-header {
+        .modal-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
 
-            margin-bottom: 22px;
+            margin-bottom: 25px;
         }
 
-        .share-header h2 {
+        .modal-header h2 {
+            font-size: 19px;
+        }
+
+        .close-button {
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #8b94a2;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border-radius: 50%;
+
             font-size: 22px;
-        }
 
-        .close {
-            font-size: 28px;
-            color: #777;
             cursor: pointer;
+
             transition: 0.3s;
         }
 
-        .close:hover {
-            color: #0088ff;
+        .close-button:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        .social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
+        .share-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+
+            margin-bottom: 20px;
         }
 
-        .social-links a {
+        .share-option {
+            color: #9099a6;
+
+            font-size: 10px;
+            text-align: center;
             text-decoration: none;
+        }
+
+        .share-option i {
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 7px;
 
             color: white;
-            background: #111925;
 
-            border: 1px solid #263445;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+
+            font-size: 19px;
+
+            transition: 0.3s;
+        }
+
+        .share-option:hover i {
+            transform: translateY(-4px);
+
+            color: #54baff;
+
+            border-color: rgba(0, 140, 255, 0.4);
+
+            background: rgba(0, 132, 255, 0.1);
+        }
+
+        .copy-button {
+            width: 100%;
 
             padding: 13px;
 
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            border-color: #0088ff;
-            color: #0088ff;
-
-            box-shadow: 0 0 10px rgba(0, 136, 255, 0.3);
-
-            transform: translateX(4px);
-        }
-
-        .copy-btn {
-            width: 100%;
-            margin-top: 16px;
-
-            background: #0077ff;
             color: white;
 
-            border: none;
+            border: 1px solid rgba(0, 140, 255, 0.5);
+            border-radius: 12px;
 
-            box-shadow: 0 0 15px rgba(0, 119, 255, 0.5);
+            background: rgba(0, 132, 255, 0.12);
+
+            cursor: pointer;
         }
 
-        .copy-btn:hover {
-            background: #0088ff;
-            box-shadow: 0 0 25px rgba(0, 136, 255, 0.8);
+        .copy-button:hover {
+            background: rgba(0, 132, 255, 0.2);
         }
+
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 450px) {
 
             .profile-card {
-                width: 90%;
+                width: 100%;
+                padding: 38px 22px 25px;
             }
 
-            .share-box {
-                width: 90%;
+            .profile-image-wrapper {
+                width: 130px;
+                height: 130px;
+            }
+
+            .name {
+                font-size: 26px;
+            }
+
+            .buttons {
+                gap: 9px;
+            }
+
+            .share-modal {
+                width: 100%;
             }
         }
 
@@ -289,39 +594,140 @@
 
 <body>
 
+    <!-- Background -->
+
+    <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+
+    <!-- Profile Card -->
+
     <div class="profile-card">
 
-        <img
-            src="profile.jpg"
-            alt="Aditya Pandey"
-            class="profile-img"
-        >
+        <div class="status">
+            <span class="status-dot"></span>
+            Available
+        </div>
 
-        <h1>Aditya Pandey</h1>
 
-        <p class="username">@aditya</p>
+        <div class="profile-image-wrapper">
+
+            <img
+                src="profile.jpg"
+                alt="Profile Photo"
+                class="profile-image"
+            >
+
+        </div>
+
+
+        <h1 class="name">
+            Aditya Pandey
+        </h1>
+
+
+        <p class="username">
+            @adityapandey1908
+        </p>
+
+
+        <div class="role">
+            &lt;/&gt; Backend Developer
+        </div>
+
 
         <p class="about">
-            I'm a Computer Science student and aspiring Backend Developer.
-            I love solving DSA problems and building applications using
-            Java, Spring Boot and modern technologies.
+
+            Computer Science student passionate about
+            building clean and scalable applications
+            and solving challenging problems.
+
         </p>
+
+
+        <!-- Social Icons -->
+
+        <div class="social-links">
+
+
+            <a
+                href="https://github.com/adityapandey1908"
+                target="_blank"
+                class="social-link"
+                title="GitHub"
+            >
+
+                <i class="fa-brands fa-github"></i>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                title="LinkedIn"
+            >
+
+                <i class="fa-brands fa-linkedin-in"></i>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                title="Instagram"
+            >
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                title="Email"
+            >
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- Buttons -->
 
         <div class="buttons">
 
-            <button
-                class="share-btn"
-                onclick="openShare()"
-            >
-                Share
-            </button>
 
             <button
-                class="follow-btn"
-                onclick="followMe()"
+                class="share-button"
+                onclick="openShare()"
             >
-                Follow
+
+                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+
+                &nbsp; Share
+
             </button>
+
+
+            <button
+                class="follow-button"
+                onclick="followProfile()"
+            >
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                &nbsp; Follow
+
+            </button>
+
 
         </div>
 
@@ -330,54 +736,107 @@
 
     <!-- Share Popup -->
 
-    <div class="overlay" id="sharePopup">
+    <div
+        class="overlay"
+        id="sharePopup"
+    >
 
-        <div class="share-box">
 
-            <div class="share-header">
+        <div class="share-modal">
 
-                <h2>Share Profile</h2>
+
+            <div class="modal-header">
+
+                <h2>
+                    Share profile
+                </h2>
+
 
                 <span
-                    class="close"
+                    class="close-button"
                     onclick="closeShare()"
                 >
+
                     &times;
+
                 </span>
 
             </div>
 
-            <div class="social-links">
+
+            <div class="share-options">
+
 
                 <a
-                    href="https://github.com/YOUR_USERNAME"
-                    target="_blank"
+                    href="#"
+                    class="share-option"
+                    onclick="shareWhatsApp(event)"
                 >
-                    GitHub
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    WhatsApp
+
                 </a>
 
+
                 <a
-                    href="https://www.linkedin.com/in/YOUR_USERNAME"
-                    target="_blank"
+                    href="#"
+                    class="share-option"
+                    onclick="shareLinkedIn(event)"
                 >
+
+                    <i class="fa-brands fa-linkedin-in"></i>
+
                     LinkedIn
+
                 </a>
 
+
                 <a
-                    href="https://twitter.com/YOUR_USERNAME"
-                    target="_blank"
+                    href="#"
+                    class="share-option"
+                    onclick="shareTwitter(event)"
                 >
-                    Twitter / X
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    X
+
                 </a>
+
+
+                <a
+                    href="#"
+                    class="share-option"
+                    onclick="nativeShare(event)"
+                >
+
+                    <i class="fa-solid fa-ellipsis"></i>
+
+                    More
+
+                </a>
+
 
             </div>
 
+
             <button
-                class="copy-btn"
-                onclick="copyProfile()"
+                class="copy-button"
+                onclick="copyLink()"
             >
-                Copy Profile Link
+
+                <i class="fa-solid fa-link"></i>
+
+                &nbsp;
+
+                <span id="copyText">
+                    Copy profile link
+                </span>
+
             </button>
+
 
         </div>
 
@@ -404,40 +863,202 @@
         }
 
 
-        function followMe() {
+        function followProfile() {
 
             window.open(
-                "https://github.com/YOUR_USERNAME",
+                "https://github.com/adityapandey1908",
                 "_blank"
             );
 
         }
 
 
-        function copyProfile() {
+        function shareWhatsApp(event) {
+
+            event.preventDefault();
+
+            const url =
+                encodeURIComponent(window.location.href);
+
+            const text =
+                encodeURIComponent(
+                    "Check out Aditya Pandey's profile"
+                );
+
+
+            window.open(
+
+                "https://wa.me/?text="
+                + text
+                + "%20"
+                + url,
+
+                "_blank"
+
+            );
+
+        }
+
+
+        function shareLinkedIn(event) {
+
+            event.preventDefault();
+
+            const url =
+                encodeURIComponent(window.location.href);
+
+
+            window.open(
+
+                "https://www.linkedin.com/sharing/share-offsite/?url="
+                + url,
+
+                "_blank"
+
+            );
+
+        }
+
+
+        function shareTwitter(event) {
+
+            event.preventDefault();
+
+            const url =
+                encodeURIComponent(window.location.href);
+
+            const text =
+                encodeURIComponent(
+                    "Check out Aditya Pandey's profile"
+                );
+
+
+            window.open(
+
+                "https://twitter.com/intent/tweet?text="
+                + text
+                + "&url="
+                + url,
+
+                "_blank"
+
+            );
+
+        }
+
+
+        async function nativeShare(event) {
+
+            event.preventDefault();
+
+
+            if (navigator.share) {
+
+                try {
+
+                    await navigator.share({
+
+                        title: "Aditya Pandey",
+
+                        text:
+                            "Check out my profile!",
+
+                        url:
+                            window.location.href
+
+                    });
+
+                }
+
+                catch (error) {
+
+                    console.log(
+                        "Share cancelled"
+                    );
+
+                }
+
+            }
+
+            else {
+
+                copyLink();
+
+            }
+
+        }
+
+
+        function copyLink() {
 
             navigator.clipboard.writeText(
                 window.location.href
             );
 
-            alert("Profile link copied!");
+
+            const copyText =
+                document.getElementById("copyText");
+
+
+            copyText.innerText =
+                "Link copied ✓";
+
+
+            setTimeout(
+
+                function() {
+
+                    copyText.innerText =
+                        "Copy profile link";
+
+                },
+
+                2000
+
+            );
 
         }
 
 
-        // Close popup when clicking outside
+        /* Close when clicking outside */
 
         sharePopup.addEventListener(
+
             "click",
+
             function(event) {
 
-                if(event.target === sharePopup) {
+                if (
+                    event.target === sharePopup
+                ) {
 
                     closeShare();
 
                 }
 
             }
+
+        );
+
+
+        /* Close with Escape key */
+
+        document.addEventListener(
+
+            "keydown",
+
+            function(event) {
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    closeShare();
+
+                }
+
+            }
+
         );
 
     </script>
