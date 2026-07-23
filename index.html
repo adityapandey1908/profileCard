@@ -27,24 +27,22 @@
             background: #020204;
         }
 
-        /* =========================
-           BACKGROUND
-        ========================= */
-
         .background {
             position: fixed;
             inset: 0;
             overflow: hidden;
             z-index: -1;
             background:
-                radial-gradient(circle at 20% 20%,
-                rgba(0, 119, 255, 0.10),
-                transparent 35%),
-
-                radial-gradient(circle at 80% 80%,
-                rgba(111, 0, 255, 0.10),
-                transparent 35%),
-
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(0, 119, 255, 0.10),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(111, 0, 255, 0.10),
+                    transparent 35%
+                ),
                 #020204;
         }
 
@@ -85,10 +83,6 @@
             }
         }
 
-        /* =========================
-           PROFILE CARD
-        ========================= */
-
         .profile-card {
             width: 390px;
             position: relative;
@@ -125,8 +119,6 @@
                 0 0 50px rgba(0, 102, 255, 0.13);
         }
 
-        /* Top small status */
-
         .status {
             position: absolute;
             top: 20px;
@@ -143,16 +135,14 @@
         .status-dot {
             width: 7px;
             height: 7px;
+
             border-radius: 50%;
+
             background: #28e98c;
 
             box-shadow:
                 0 0 10px rgba(40, 233, 140, 0.8);
         }
-
-        /* =========================
-           PROFILE IMAGE
-        ========================= */
 
         .profile-image-wrapper {
             width: 145px;
@@ -209,10 +199,6 @@
             border: 5px solid #090a0f;
         }
 
-        /* =========================
-           PROFILE DETAILS
-        ========================= */
-
         .name {
             font-size: 29px;
             font-weight: 700;
@@ -233,6 +219,7 @@
             margin-bottom: 20px;
 
             color: #82c8ff;
+
             font-size: 12px;
             font-weight: 600;
 
@@ -244,6 +231,7 @@
 
         .about {
             max-width: 310px;
+
             margin: 0 auto 25px;
 
             color: #939ba8;
@@ -251,10 +239,6 @@
             font-size: 14px;
             line-height: 1.7;
         }
-
-        /* =========================
-           SOCIAL LINKS
-        ========================= */
 
         .social-links {
             display: flex;
@@ -297,10 +281,6 @@
             box-shadow:
                 0 10px 25px rgba(0, 119, 255, 0.18);
         }
-
-        /* =========================
-           BUTTONS
-        ========================= */
 
         .buttons {
             display: flex;
@@ -395,10 +375,6 @@
                 0 0 25px rgba(0, 132, 255, 0.25);
         }
 
-        /* =========================
-           SHARE POPUP
-        ========================= */
-
         .overlay {
             position: fixed;
             inset: 0;
@@ -490,12 +466,15 @@
 
         .close-button:hover {
             color: white;
+
             background: rgba(255, 255, 255, 0.1);
         }
 
         .share-options {
             display: grid;
+
             grid-template-columns: repeat(4, 1fr);
+
             gap: 10px;
 
             margin-bottom: 20px;
@@ -505,7 +484,9 @@
             color: #9099a6;
 
             font-size: 10px;
+
             text-align: center;
+
             text-decoration: none;
         }
 
@@ -524,6 +505,7 @@
             background: rgba(255, 255, 255, 0.05);
 
             border: 1px solid rgba(255, 255, 255, 0.08);
+
             border-radius: 14px;
 
             font-size: 19px;
@@ -549,6 +531,7 @@
             color: white;
 
             border: 1px solid rgba(0, 140, 255, 0.5);
+
             border-radius: 12px;
 
             background: rgba(0, 132, 255, 0.12);
@@ -559,10 +542,6 @@
         .copy-button:hover {
             background: rgba(0, 132, 255, 0.2);
         }
-
-        /* =========================
-           MOBILE
-        ========================= */
 
         @media (max-width: 450px) {
 
@@ -580,6 +559,15 @@
                 font-size: 26px;
             }
 
+            .social-links {
+                gap: 8px;
+            }
+
+            .social-link {
+                width: 42px;
+                height: 42px;
+            }
+
             .buttons {
                 gap: 9px;
             }
@@ -588,21 +576,15 @@
                 width: 100%;
             }
         }
-
     </style>
 </head>
 
 <body>
 
-    <!-- Background -->
-
     <div class="background">
         <div class="glow glow-one"></div>
         <div class="glow glow-two"></div>
     </div>
-
-
-    <!-- Profile Card -->
 
     <div class="profile-card">
 
@@ -611,139 +593,114 @@
             Available
         </div>
 
-
         <div class="profile-image-wrapper">
-
             <img
                 src="profile.jpg"
-                alt="Profile Photo"
+                alt="Aditya Pandey"
                 class="profile-image"
             >
-
         </div>
-
 
         <h1 class="name">
             Aditya Pandey
         </h1>
 
-
         <p class="username">
             @adityapandey1908
         </p>
-
 
         <div class="role">
             &lt;/&gt; Backend Developer
         </div>
 
-
         <p class="about">
-
             Computer Science student passionate about
             building clean and scalable applications
             and solving challenging problems.
-
         </p>
 
-
-        <!-- Social Icons -->
-
         <div class="social-links">
-
 
             <a
                 href="https://github.com/adityapandey1908"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="social-link"
                 title="GitHub"
             >
-
                 <i class="fa-brands fa-github"></i>
-
             </a>
 
-
             <a
-                href="#"
+                href="https://www.linkedin.com/in/aditya-pandey-60540932a"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="social-link"
                 title="LinkedIn"
             >
-
                 <i class="fa-brands fa-linkedin-in"></i>
-
             </a>
 
-
             <a
-                href="#"
+                href="https://www.instagram.com/adityapandey19_/"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="social-link"
                 title="Instagram"
             >
-
                 <i class="fa-brands fa-instagram"></i>
-
             </a>
-
 
             <a
-                href="#"
+                href="https://leetcode.com/u/akanditya1908"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="social-link"
-                title="Email"
+                title="LeetCode"
             >
-
-                <i class="fa-solid fa-envelope"></i>
-
+                <i class="fa-solid fa-code"></i>
             </a>
 
+            <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=2k24.cs1b.2413535@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                title="Send Email"
+            >
+                <i class="fa-solid fa-envelope"></i>
+            </a>
 
         </div>
 
-
-        <!-- Buttons -->
-
         <div class="buttons">
-
 
             <button
                 class="share-button"
                 onclick="openShare()"
             >
-
                 <i class="fa-solid fa-arrow-up-from-bracket"></i>
-
                 &nbsp; Share
-
             </button>
-
 
             <button
                 class="follow-button"
                 onclick="followProfile()"
             >
-
-                <i class="fa-solid fa-user-plus"></i>
-
+                <i class="fa-brands fa-github"></i>
                 &nbsp; Follow
-
             </button>
-
 
         </div>
 
     </div>
-
-
-    <!-- Share Popup -->
 
     <div
         class="overlay"
         id="sharePopup"
     >
 
-
         <div class="share-modal">
-
 
             <div class="modal-header">
 
@@ -751,82 +708,59 @@
                     Share profile
                 </h2>
 
-
                 <span
                     class="close-button"
                     onclick="closeShare()"
                 >
-
                     &times;
-
                 </span>
 
             </div>
 
-
             <div class="share-options">
-
 
                 <a
                     href="#"
                     class="share-option"
                     onclick="shareWhatsApp(event)"
                 >
-
                     <i class="fa-brands fa-whatsapp"></i>
-
                     WhatsApp
-
                 </a>
-
 
                 <a
                     href="#"
                     class="share-option"
                     onclick="shareLinkedIn(event)"
                 >
-
                     <i class="fa-brands fa-linkedin-in"></i>
-
                     LinkedIn
-
                 </a>
-
 
                 <a
                     href="#"
                     class="share-option"
                     onclick="shareTwitter(event)"
                 >
-
                     <i class="fa-brands fa-x-twitter"></i>
-
                     X
-
                 </a>
-
 
                 <a
                     href="#"
                     class="share-option"
                     onclick="nativeShare(event)"
                 >
-
                     <i class="fa-solid fa-ellipsis"></i>
-
                     More
-
                 </a>
 
-
             </div>
-
 
             <button
                 class="copy-button"
                 onclick="copyLink()"
             >
-
                 <i class="fa-solid fa-link"></i>
 
                 &nbsp;
@@ -834,34 +768,24 @@
                 <span id="copyText">
                     Copy profile link
                 </span>
-
             </button>
-
 
         </div>
 
     </div>
-
 
     <script>
 
         const sharePopup =
             document.getElementById("sharePopup");
 
-
         function openShare() {
-
             sharePopup.classList.add("active");
-
         }
-
 
         function closeShare() {
-
             sharePopup.classList.remove("active");
-
         }
-
 
         function followProfile() {
 
@@ -871,7 +795,6 @@
             );
 
         }
-
 
         function shareWhatsApp(event) {
 
@@ -885,20 +808,15 @@
                     "Check out Aditya Pandey's profile"
                 );
 
-
             window.open(
-
                 "https://wa.me/?text="
                 + text
                 + "%20"
                 + url,
-
                 "_blank"
-
             );
 
         }
-
 
         function shareLinkedIn(event) {
 
@@ -907,18 +825,13 @@
             const url =
                 encodeURIComponent(window.location.href);
 
-
             window.open(
-
                 "https://www.linkedin.com/sharing/share-offsite/?url="
                 + url,
-
                 "_blank"
-
             );
 
         }
-
 
         function shareTwitter(event) {
 
@@ -932,25 +845,19 @@
                     "Check out Aditya Pandey's profile"
                 );
 
-
             window.open(
-
                 "https://twitter.com/intent/tweet?text="
                 + text
                 + "&url="
                 + url,
-
                 "_blank"
-
             );
 
         }
 
-
         async function nativeShare(event) {
 
             event.preventDefault();
-
 
             if (navigator.share) {
 
@@ -958,7 +865,8 @@
 
                     await navigator.share({
 
-                        title: "Aditya Pandey",
+                        title:
+                            "Aditya Pandey",
 
                         text:
                             "Check out my profile!",
@@ -988,77 +896,61 @@
 
         }
 
-
-        function copyLink() {
-
-            navigator.clipboard.writeText(
-                window.location.href
-            );
-
+        async function copyLink() {
 
             const copyText =
                 document.getElementById("copyText");
 
+            try {
 
-            copyText.innerText =
-                "Link copied ✓";
+                await navigator.clipboard.writeText(
+                    window.location.href
+                );
 
+                copyText.innerText =
+                    "Link copied ✓";
+
+            }
+
+            catch (error) {
+
+                copyText.innerText =
+                    "Unable to copy";
+
+            }
 
             setTimeout(
-
                 function() {
 
                     copyText.innerText =
                         "Copy profile link";
 
                 },
-
                 2000
-
             );
 
         }
 
-
-        /* Close when clicking outside */
-
         sharePopup.addEventListener(
-
             "click",
-
             function(event) {
 
-                if (
-                    event.target === sharePopup
-                ) {
-
+                if (event.target === sharePopup) {
                     closeShare();
-
                 }
 
             }
-
         );
 
-
-        /* Close with Escape key */
-
         document.addEventListener(
-
             "keydown",
-
             function(event) {
 
-                if (
-                    event.key === "Escape"
-                ) {
-
+                if (event.key === "Escape") {
                     closeShare();
-
                 }
 
             }
-
         );
 
     </script>
